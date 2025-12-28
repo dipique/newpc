@@ -52,3 +52,6 @@ runas /u:MicrosoftAccount\$AccountEmail winver
 Install-PackageProvider -Name NuGet -Force
 Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery -Scope AllUsers
 # Import-Module Microsoft.WinGet.Client
+
+git config --global user.name "Daniel Kaschel"
+git config --global user.email "dipique@gmail.com"

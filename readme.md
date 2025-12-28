@@ -5,6 +5,7 @@
   install winget
   winget install Microsoft.Powershell # we have a script to do this!
   winget install Git.Git
+  refreshenv #?
   cd \
   md dev
   cd dev
