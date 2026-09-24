@@ -67,6 +67,8 @@ work repo (homework)
 # infrastructure 
 * need to use a loop like setup to detect failures and resume
 * way to have optional scripts
+* needs to be able to move back and forth from admin freely -- can we do this if we simply escalate, or do we need to have some kind of helper?
+  - maybe we could have a helper that just runs scripts that are placed in a folder and can communicate that way, closing when a certain file is found (and it can delete the file, information the starting script that it has closed)
 
 # probably needs to happen in setup
 set up ais shortcut (setup)

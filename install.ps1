@@ -53,5 +53,13 @@ Install-PackageProvider -Name NuGet -Force
 Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery -Scope AllUsers
 # Import-Module Microsoft.WinGet.Client
 
+# needs to be not as admin
 git config --global user.name "Daniel Kaschel"
 git config --global user.email "dipique@gmail.com"
+
+# connect to dorcas smb
+. $PSScriptRoot\helpers\WinHelpers.ps1
+# Mount-SmbShare -SharePath "\\dorcas\archive" -Username "daniel" -Password "2jULyYyDLtW2APW" -Persistent
+
+# or to just cache credentials:
+Add-SmbCredential -ServerName "dorcas" -Username "daniel" -Password "2jULyYyDLtW2APW"
