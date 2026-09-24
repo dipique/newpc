@@ -27,11 +27,6 @@ Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\P
 Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" -Name "SystemUsesLightTheme" -Value 0
 Write-Host -f Yellow "Dark theme enabled.`n" # https://gist.github.com/bobby-tablez/4b5f1ee02c68a93dc8312c4ff858c0a7
 
-# remove winget web experience package (weather, news, etc.)
-Install-Module -Name Microsoft.WinGet.Client
-ipmo -Name Microsoft.WinGet.Client
-Get-WinGetPackage | ? { $_.Id -match 'webexperience' } | Uninstall-WinGetPackage
-
 # remove search bar
 Set-ItemProperty -Path HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Search -Name SearchBoxTaskbarMode -Value 0 -Type DWord -Force
 
@@ -43,6 +38,20 @@ $appNames = "Microsoft Store", "Outlook", "Microsoft Edge"
 New-NetFirewallRule -DisplayName "Allow ICMPv4 Echo Request" -Direction Inbound -Protocol ICMPv4 -IcmpType 8 -Action Allow
 New-NetFirewallRule -DisplayName "Allow ICMPv6 Echo Request" -Direction Inbound -Protocol ICMPv6 -IcmpType 8 -Action Allow
 
+# SSH
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name "sshd" -StartupType Automatic
+New-NetFirewallRule -Name 'OpenSSH Server (sshd)' -DisplayName 'OpenSSH Server (sshd)' -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
+New-ItemProperty -Path "HKLM:\SOFTWARE\OpenSSH" `
+                 -Name DefaultShell `
+                 -Value "C:\Program Files\PowerShell\7\pwsh.exe" `
+                 -PropertyType String `
+                 -Force
+# future: could save keys and keep them in some central repo
+
+Enable-WindowsOptionalFeature -Online -FeatureName $("Microsoft-Hyper-V", "Containers") -All
+
 # enable RDP to this machine
 runas /u:MicrosoftAccount\$AccountEmail winver
 
@@ -52,6 +61,30 @@ runas /u:MicrosoftAccount\$AccountEmail winver
 Install-PackageProvider -Name NuGet -Force
 Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery -Scope AllUsers
 # Import-Module Microsoft.WinGet.Client
+
+# there's probably a way to do this with winget-apps.json but for now...
+# used for rust development
+winget install Microsoft.VisualStudio.2022.BuildTools --force --override "--wait --quiet --add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended" --accept-source-agreements --accept-package-agreements
+# I'm not actually sure it works but I've only tested on a machine with VS already installed
+
+# used for refreshenv
+Add-WindowsCapability -Online -Name WMIC~~~~
+
+# need to stick these in the cfg
+Add-MpPreference -ExclusionPath "C:\vn" # should we put this in dev?
+Add-MpPreference -ExclusionPath "C:\dev"
+
+# there's probably a way to do this with winget-apps.json but for now...
+# used for rust development
+winget install Microsoft.VisualStudio.2022.BuildTools --force --override "--wait --quiet --add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended" --accept-source-agreements --accept-package-agreements
+# I'm not actually sure it works but I've only tested on a machine with VS already installed
+
+# used for refreshenv
+Add-WindowsCapability -Online -Name WMIC~~~~
+
+# need to stick these in the cfg
+Add-MpPreference -ExclusionPath "C:\vn" # should we put this in dev?
+Add-MpPreference -ExclusionPath "C:\dev"
 
 # needs to be not as admin
 git config --global user.name "Daniel Kaschel"

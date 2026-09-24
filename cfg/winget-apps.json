@@ -101,5 +101,23 @@
   },
   {
     "q": "Microsoft.PowerToys"
+  },
+  {
+    "q": "Rustlang.Rustup"
+  },
+  {
+    "q": "protobuf"
+  },
+  {
+    "q": "eibol.FFmpegBatchAVConverter"
+  },
+  {
+    "q": "MoritzBunkus.MKVToolNix"
+  },
+  {
+    "q": "Google.Protobuf"
+  },
+  {
+    "id": "Docker.DockerDesktop"
   }
 ]
