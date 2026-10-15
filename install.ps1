@@ -1,7 +1,7 @@
 param(
     [string]$LogDir,
     [string]$CacheDir,
-    [string]$AccountEmail = "dipique@gmail.com"
+    [string]$AccountEmail = "dipique@gmail.com" # instead, needs to detach and set up local admin
 )
 
 if (-not $LogDir) {
@@ -51,6 +51,7 @@ New-ItemProperty -Path "HKLM:\SOFTWARE\OpenSSH" `
 # future: could save keys and keep them in some central repo
 
 Enable-WindowsOptionalFeature -Online -FeatureName $("Microsoft-Hyper-V", "Containers") -All
+# necessary?
 
 # enable RDP to this machine
 runas /u:MicrosoftAccount\$AccountEmail winver
@@ -64,20 +65,8 @@ Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery -Scope
 
 # there's probably a way to do this with winget-apps.json but for now...
 # used for rust development
-winget install Microsoft.VisualStudio.2022.BuildTools --force --override "--wait --quiet --add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended" --accept-source-agreements --accept-package-agreements
-# I'm not actually sure it works but I've only tested on a machine with VS already installed
-
-# used for refreshenv
-Add-WindowsCapability -Online -Name WMIC~~~~
-
-# need to stick these in the cfg
-Add-MpPreference -ExclusionPath "C:\vn" # should we put this in dev?
-Add-MpPreference -ExclusionPath "C:\dev"
-
-# there's probably a way to do this with winget-apps.json but for now...
-# used for rust development
-winget install Microsoft.VisualStudio.2022.BuildTools --force --override "--wait --quiet --add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended" --accept-source-agreements --accept-package-agreements
-# I'm not actually sure it works but I've only tested on a machine with VS already installed
+winget install Microsoft.VisualStudio.2026.BuildTools --force --override "--wait --quiet --add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended" --accept-source-agreements --accept-package-agreements
+# honestly we should probably just have visual studio be installed if we have to install workloads anyway
 
 # used for refreshenv
 Add-WindowsCapability -Online -Name WMIC~~~~
@@ -92,7 +81,6 @@ git config --global user.email "dipique@gmail.com"
 
 # connect to dorcas smb
 . $PSScriptRoot\helpers\WinHelpers.ps1
-# Mount-SmbShare -SharePath "\\dorcas\archive" -Username "daniel" -Password "2jULyYyDLtW2APW" -Persistent
-
 # or to just cache credentials:
-Add-SmbCredential -ServerName "dorcas" -Username "daniel" -Password "2jULyYyDLtW2APW"
+Add-SmbCredential -ServerName "dorcas" -Username "daniel" -Password "2jULyYyDLtW2APW" # cache credentials
+# Mount-SmbShare -SharePath "\\dorcas\archive" -Username "daniel" -Password "2jULyYyDLtW2APW" -Persistent
