@@ -30,6 +30,7 @@ licensed software -- installer + license
   allsync
 brother printer driver
 `hl pin Logitech.GHUB` -> `winget pin add --id Logitech.GHUB`
+`git config --global core.autocrlf true`
 
 # windows
 
