@@ -29,6 +29,7 @@ licensed software -- installer + license
   Eagle -- file + settings (should these be optional?)
   allsync
 brother printer driver
+`hl pin Logitech.GHUB` -> `winget pin add --id Logitech.GHUB`
 
 # windows
 
